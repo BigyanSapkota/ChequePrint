@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="CheckPrintMaui.Pages.AddLayoutPopup"
+              Size="700,800">
+
+
+
+    <toolkit:Popup.Content>
+        <VerticalStackLayout Padding="20" Spacing="15" BackgroundColor="LightBlue">
+
+        <Label TextColor="Black" Text="Add Layout" FontSize="24" HorizontalOptions="Center"/>
+
+        <!-- Bank Name -->
+            <Label TextColor="Black" Text="Bank Name:" />
+            <Entry x:Name="BankNameEntry" Placeholder="Enter Bank Name"/>
+
+
+            <!-- Bank Code -->
+            <Label TextColor="Black" Text="Bank Code:" />
+            <Entry x:Name="BankCodeEntry" Placeholder="Enter Bank Code"/>
+
+            <!-- Layout -->
+            <Label TextColor="Black" Text="Check Layout Preview:" />
+            <AbsoluteLayout BackgroundColor="#FFEBCD"
+                        HeightRequest="200"
+                        WidthRequest="675"
+                        x:Name="CheckLayoutPreview">
+
+                
+         
+                <Label x:Name="NameField"
+                   Text="Name"
+                   TextColor="Black"
+                   BackgroundColor="White"
+                   Padding="5"
+                   AbsoluteLayout.LayoutBounds="0.2,0.2,200,30"
+                   AbsoluteLayout.LayoutFlags="PositionProportional">
+                <Label.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="Field_PanUpdated"/>
+                </Label.GestureRecognizers>
+            </Label>
+             
+
+
+
+
+                <Label x:Name="AmountField"
+                   Text="Amount"
+                   TextColor="Black"
+                   BackgroundColor="White"
+                   Padding="5"
+                   AbsoluteLayout.LayoutBounds="0.9,0.7,200,30"
+                   AbsoluteLayout.LayoutFlags="PositionProportional">
+                <Label.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="Field_PanUpdated"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+
+
+                <Label x:Name="AmountInWordField"
+                 Text="Amount In Word"
+                 TextColor="Black"
+                 BackgroundColor="White"
+                 Padding="5"
+                 AbsoluteLayout.LayoutBounds="0.3,0.7,200,30"
+                 AbsoluteLayout.LayoutFlags="PositionProportional">
+                    <Label.GestureRecognizers>
+                        <PanGestureRecognizer PanUpdated="Field_PanUpdated"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+
+
+                <Label x:Name="DateField"
+                   Text="Date"
+                   TextColor="Black"
+                   BackgroundColor="White"
+                   Padding="5"
+                   AbsoluteLayout.LayoutBounds="0.8,0.1,200,30"
+                   AbsoluteLayout.LayoutFlags="PositionProportional">
+                <Label.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="Field_PanUpdated"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+        </AbsoluteLayout>
+
+            <Button TextColor="Black" Text="Save Layout" BackgroundColor="#2196F3"  Clicked="SaveLayout_Clicked"/>
+
+    </VerticalStackLayout>
+    </toolkit:Popup.Content>
+
+</toolkit:Popup>

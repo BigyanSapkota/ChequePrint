@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CheckPrintMaui.Pages.AddPayee"
+             Title="AddPayee">
+    
+    
+    <VerticalStackLayout Margin="300,50,300,0">
+        <Label Text="Add New Payee" FontSize="26" FontAttributes="Bold" Margin="0,0,0,20" />
+
+
+
+        <Border Style="{StaticResource InputBorderStyle}" >
+            <VerticalStackLayout Padding="10" Spacing="10">
+
+                <Label Text="Payee Name" FontSize="15" FontAttributes="Bold"/>
+                <Entry x:Name="PayeeEntry" Text="{Binding PayeeVM.SelectedPayee.PayeeName}" HeightRequest="30" />
+
+                <Label Text="Category" FontSize="15" FontAttributes="Bold"/>
+                <Entry x:Name="CategoryEntry" Placeholder="eg. Supplier, Employee" Text="{Binding PayeeVM.SelectedPayee.Category}" HeightRequest="30" />
+
+                <VerticalStackLayout>
+                <Label Text="Bank Name" FontSize="15" FontAttributes="Bold"/>
+                <Picker x:Name="BankNamePicker"
+                        ItemsSource="{Binding CheckLayoutVM.Banks}"
+                        ItemDisplayBinding="{Binding BankName}"
+                        SelectedItem ="{Binding CheckLayoutVM.SelectedBank , Mode=TwoWay}" />
+                </VerticalStackLayout>
+
+                <Label Text="Bank Account Number" FontSize="15" FontAttributes="Bold"/>
+                <Entry x:Name="AccountEntry" Keyboard="Numeric" Text="{Binding PayeeVM.SelectedPayee.BankAccount}" HeightRequest="30" />
+
+                <Label Text="Address" FontSize="15" FontAttributes="Bold"/>
+                <Entry x:Name="AddressEntry" Text="{Binding PayeeVM.SelectedPayee.Address}" HeightRequest="30"  />
+
+                <Button Clicked="AddNewPayeeClick"
+                    Text="Save Payee"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50" />
+
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+        
+</ContentPage>

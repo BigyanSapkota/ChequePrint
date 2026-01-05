@@ -1,0 +1,6 @@
+@CheckPrint_HostAddress = http://localhost:5195
+
+GET {{CheckPrint_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

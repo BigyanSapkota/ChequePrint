@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="CheckPrintMaui.Pages.ChequeViewPopup">
+
+    <Frame BackgroundColor="LightGrey"
+           CornerRadius="10"
+           Padding="20"
+           BorderColor="Black"
+           WidthRequest="770">
+
+        <VerticalStackLayout Spacing="40" >
+
+            <Label Text="Cheque Preview"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#333333"
+                   />
+
+            <Frame BackgroundColor="#F9F9F9"
+                   BorderColor="Black"
+                   CornerRadius="6"
+                   Padding="10"
+                   HeightRequest="400" >
+
+                <AbsoluteLayout x:Name="CanvasLayout" BackgroundColor="White" >
+
+                 
+                    <Frame x:Name="NameFrame"
+                           BackgroundColor="#2196F3"
+                           Padding="6"
+                           CornerRadius="6"
+                           WidthRequest="200"
+                           AbsoluteLayout.LayoutBounds="0.1,0.1,200,50"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Label Text="Name" FontSize="16" TextColor="White"/>
+                    </Frame>
+
+
+                    <Frame x:Name="DateFrame"
+                           BackgroundColor="#2196F3"
+                           Padding="6"
+                           CornerRadius="6"
+                           WidthRequest="200"
+                           AbsoluteLayout.LayoutBounds="0.75,0.1,150,50"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Label Text="Date" FontSize="16" TextColor="White"/>
+                    </Frame>
+
+                    
+                    <Frame x:Name="AmountFrame"
+                           BackgroundColor="#2196F3"
+                           Padding="6"
+                           CornerRadius="6"
+                           WidthRequest="200"
+                           AbsoluteLayout.LayoutBounds="0.1,0.3,200,50"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Label Text="Amount" FontSize="16" TextColor="White"/>
+                    </Frame>
+
+                   
+                    <Frame x:Name="AmountWordFrame"
+                           BackgroundColor="#2196F3"
+                           Padding="6"
+                           CornerRadius="6"
+                           WidthRequest="400"
+                           AbsoluteLayout.LayoutBounds="0.1,0.5,400,50"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Label Text="AmountInWords" FontSize="16" TextColor="White"/>
+                    </Frame>
+
+                  
+                    <Frame x:Name="MemoFrame"
+                           BackgroundColor="#2196F3"
+                           Padding="6"
+                           CornerRadius="6"
+                           WidthRequest="400"
+                           AbsoluteLayout.LayoutBounds="0.1,0.7,400,50"
+                           AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Label Text="Memo" FontSize="16" TextColor="White"/>
+                    </Frame>
+
+                </AbsoluteLayout>
+            </Frame>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="400">
+
+                <Button Text="Print Cheque" TextColor="Black" BackgroundColor="Blue" WidthRequest="150" HeightRequest="40" Clicked="OnPrintClicked"  />
+
+                <Button Text="Close" TextColor="Black" BackgroundColor="Blue" WidthRequest="150" HeightRequest="40" Clicked="OnCloseClicked"/>
+
+            </HorizontalStackLayout>
+            
+        </VerticalStackLayout>
+
+
+    </Frame>
+
+</toolkit:Popup>

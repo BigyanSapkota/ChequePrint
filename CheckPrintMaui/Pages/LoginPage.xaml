@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CheckPrintMaui.Pages.LoginPage"
+             Title="LoginPage">
+
+
+    <Grid RowDefinitions="*,Auto,*" Padding="20">
+       
+        <Frame Grid.Row="1"
+               BackgroundColor="LightGray"
+               CornerRadius="20"
+               HasShadow="True"
+               Padding="30"
+               HorizontalOptions="Center"
+               WidthRequest="450">
+
+            <VerticalStackLayout Spacing="25">
+              
+                <Label Text="Welcome Back!" FontSize="30" FontAttributes="Bold"  HorizontalOptions="Center" />
+
+                <Label Text="Please login to continue" FontSize="20" HorizontalOptions="Center" TextColor="Gray"/>
+
+                
+                <Entry Text="{Binding LoginVM.Username}" Placeholder="Username or Email" BackgroundColor="#f0f0f0" HeightRequest="50"/>
+
+
+                <Entry Text="{Binding LoginVM.Password}"  Placeholder="Password"  IsPassword="True" BackgroundColor="#f0f0f0" HeightRequest="50"/>
+
+
+                <Label Text="{Binding LoginVM.ErrorMessage}" TextColor="Red" FontSize="12" HorizontalOptions="Center"/>
+
+
+                <Button Text="Login" Command="{Binding LoginVM.LoginCommand}" BackgroundColor="#4CAF50" TextColor="White" FontAttributes="Bold" HeightRequest="50" CornerRadius="25"/>
+
+
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+
+
+
+
+</ContentPage>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CheckPrintMaui.Pages.AddCheckLayout"
+             Title="AddCheckLayout">
+
+
+
+
+
+    <ScrollView  Margin="200,40,100,0">
+
+        <Grid Padding="20"
+              RowDefinitions="Auto, Auto, *,Auto"
+              ColumnDefinitions="750,*"
+              ColumnSpacing="20">
+
+            <!--  PAGE TITLE -->
+
+            <Label Grid.ColumnSpan="2"
+                   Grid.Row="0"
+                   Text="Drag fields over your cheque"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,20" />
+
+
+            <!--  BANK + SWITCH + NEW BANK  -->
+            <Grid Grid.ColumnSpan="2"
+                  Grid.Row="1"
+                  ColumnDefinitions="Auto,200,Auto"
+                  ColumnSpacing="10"
+                  Margin="0,0,0,20">
+
+
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+
+                <Label Text="Select Bank:" FontAttributes="Bold" VerticalOptions="Center" Margin="0,20,0,0"/>
+
+                    <!-- ItemsSource="{Binding Banks}"   binds to your ObservableCollection of BankModel.-->
+                    <!-- ItemDisplayBinding="{Binding BankName}"   specifies that the BankName property of each BankModel should be displayed in the Picker.-->
+                    <!-- SelectedItem="{Binding SelectedBank, Mode=TwoWay}"   binds the selected item in the Picker to the SelectedBank property in your ViewModel, allowing two-way data binding.
+                    
+                            SelectedIndexChanged="OnBankSelected"
+                      
+                    -->
+
+                    <Picker x:Name="BankPicker"
+                       
+                      Margin="0,0,30,0"
+                      BackgroundColor="White"
+                      WidthRequest="650"
+                      ItemsSource="{Binding CheckLayoutVM.Banks}"                              
+                      ItemDisplayBinding="{Binding BankName}"
+                      SelectedItem="{Binding CheckLayoutVM.SelectedBank, Mode=TwoWay}" /> 
+                     
+                    
+                </HorizontalStackLayout>
+
+                
+                <!--
+                <Button Text="Switch" Grid.Column="1" BackgroundColor="LightBlue" TextColor="Black" />
+                -->
+
+                <Entry x:Name="NewBankEntry" Text="{Binding CheckLayoutVM.NewBankName}" Placeholder="New bank name" TextColor="Black" Grid.Column="1" BackgroundColor="LightBlue" WidthRequest="200" />
+
+                <Button Text="Add Bank" Grid.Column="2" BackgroundColor="LightBlue" TextColor="Black" Clicked="AddNewBankButton" />
+            </Grid>
+
+
+
+            <!--  Layout AREA  -->
+            
+            <Frame Grid.Row="2" Grid.Column="0" BorderColor="Black" BackgroundColor="White" CornerRadius="4" Margin="0,0,0,100" HasShadow="False" Padding="0" HeightRequest="300">
+
+                <AbsoluteLayout x:Name="CanvasLayout" BackgroundColor="White" HorizontalOptions="Fill" VerticalOptions="Fill">
+
+                    <Image Source="{Binding CheckLayout.ChequeBackgroundImage}" Aspect="AspectFill" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"/>
+
+
+                    <Frame x:Name="NameFrame" BackgroundColor="Blue"
+                      Padding="6"
+                      CornerRadius="6"
+                      WidthRequest="200"
+                      AbsoluteLayout.LayoutBounds="{Binding CheckLayoutVM.NameBounds}" 
+                      AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Frame.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </Frame.GestureRecognizers>
+                        <!--
+                        <Label Text="Payee :" x:Name="NameEntry" TextColor="White" FontSize="{Binding CheckLayoutVM.PayeeFontSize}" />
+                        -->
+                        <Label x:Name="NameEntry"  Text="Payee" FontSize="{Binding CheckLayoutVM.PayeeFontSize}"  />
+
+                    </Frame>
+
+
+                    <Frame x:Name="DateFrame" BackgroundColor="Blue"
+                      Padding="6"
+                      CornerRadius="6"
+                      WidthRequest="200"
+                     AbsoluteLayout.LayoutBounds="{Binding CheckLayoutVM.DateBounds}" 
+                      AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Frame.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </Frame.GestureRecognizers>
+                        <!--
+                        <Label Text="Date :" x:Name="DateEntry" TextColor="White" FontSize="{Binding CheckLayoutVM.DateFontSize}" />
+                        -->
+                        <Label x:Name="DateEntry" Text="Date" FontSize="{Binding CheckLayoutVM.DateFontSize}"  />
+                    </Frame>
+
+
+                    <Frame x:Name="AmountFrame" BackgroundColor="Blue"
+                      Padding="6"
+                      CornerRadius="6"
+                      WidthRequest="200"
+                      AbsoluteLayout.LayoutBounds="{Binding CheckLayoutVM.AmountBounds}"
+                      AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Frame.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </Frame.GestureRecognizers>
+                        <!--
+                        <Label Text="Amount" x:Name="AmountEntry" TextColor="White" FontSize="{Binding CheckLayoutVM.AmountFontSize}" />
+                        -->
+                        <Label x:Name="AmountEntry" Text="Amount" FontSize="{Binding CheckLayoutVM.AmountFontSize}"  />
+                    </Frame>
+
+
+                    <Frame x:Name="AmountWordFrame" BackgroundColor="Blue"
+                      Padding="6"
+                      CornerRadius="6"
+                      WidthRequest="400"
+                     AbsoluteLayout.LayoutBounds="{Binding CheckLayoutVM.WordsBounds}"
+                      AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Frame.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </Frame.GestureRecognizers>
+                        <!--
+                        <Label Text="Amt Words in Rupees.." x:Name="AmountWordEntry" TextColor="White" FontSize="{Binding CheckLayoutVM.WordsFontSize}" />
+                        -->
+                        <Label x:Name="AmountWordEntry" Text="Amount In Words"  FontSize="{Binding CheckLayoutVM.WordsFontSize}" />
+                    </Frame>
+
+
+                    <Frame x:Name="MemoFrame" BackgroundColor="Blue"
+                      Padding="6"
+                      CornerRadius="6"
+                      WidthRequest="400"
+                      AbsoluteLayout.LayoutBounds="{Binding CheckLayoutVM.MemoBounds}"
+                      AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Frame.GestureRecognizers>
+                            <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                        </Frame.GestureRecognizers>
+                        <!--
+                        <Label Text="Memo Payment for invoice #1" x:Name="MemoEntry" TextColor="White" FontSize="{Binding CheckLayoutVM.MemoFontSize}" />
+                        -->
+                        <Label x:Name="MemoEntry" Text="Memo"  FontSize="{Binding CheckLayoutVM.MemoFontSize}"   />
+                    </Frame>
+                </AbsoluteLayout>
+            </Frame>
+
+      
+
+
+
+
+            <!--  RIGHT PART SETTINGS  -->
+
+            <Frame Grid.Row="2" Grid.Column="1" BackgroundColor="White" BorderColor="Black" Padding="10" CornerRadius="6">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label Text="Field Settings" FontSize="20" FontAttributes="Bold" />
+
+                    <Label Text="Drag handles on the cheque to change position. Adjust font sizes here, then click Save Template."
+                           FontSize="12"
+                           TextColor="#444" />
+
+                    <Grid ColumnDefinitions="250,40,60,40" RowSpacing="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        
+                        <Label Text="Payee:" Grid.Row="0" Grid.Column="0" VerticalOptions="Center"/>
+                        <Button Text="-" Grid.Row="0" Grid.Column="1" Clicked="OnDecreasePayeeFont"/>
+                        <Entry Text="{Binding CheckLayoutVM.PayeeFontSize, Mode=TwoWay}" Grid.Row="0" Grid.Column="2" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                        <Button Text="+" Grid.Row="0" Grid.Column="3" Clicked="OnIncreasePayeeFont"/>
+
+                       
+                        <Label Text="Date:" Grid.Row="1" Grid.Column="0" VerticalOptions="Center"/>
+                        <Button Text="-" Grid.Row="1" Grid.Column="1" Clicked="OnDecreaseDateFont"/>
+                        <Entry Text="{Binding CheckLayoutVM.DateFontSize, Mode=TwoWay}" Grid.Row="1" Grid.Column="2" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                        <Button Text="+" Grid.Row="1" Grid.Column="3" Clicked="OnIncreaseDateFont"/>
+
+                       
+                        <Label Text="Amount:" Grid.Row="2" Grid.Column="0" VerticalOptions="Center"/>
+                        <Button Text="-" Grid.Row="2" Grid.Column="1" Clicked="OnDecreaseAmountFont"/>
+                        <Entry Text="{Binding CheckLayoutVM.AmountFontSize, Mode=TwoWay}" Grid.Row="2" Grid.Column="2" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                        <Button Text="+" Grid.Row="2" Grid.Column="3" Clicked="OnIncreaseAmountFont"/>
+
+                        
+                        <Label Text="Words:" Grid.Row="3" Grid.Column="0" VerticalOptions="Center"/>
+                        <Button Text="-" Grid.Row="3" Grid.Column="1" Clicked="OnDecreaseWordsFont"/>
+                        <Entry Text="{Binding CheckLayoutVM.WordsFontSize, Mode=TwoWay}" Grid.Row="3" Grid.Column="2" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                        <Button Text="+" Grid.Row="3" Grid.Column="3" Clicked="OnIncreaseWordsFont"/>
+
+                       
+                        <Label Text="Memo:" Grid.Row="4" Grid.Column="0" VerticalOptions="Center"/>
+                        <Button Text="-" Grid.Row="4" Grid.Column="1" Clicked="OnDecreaseMemoFont"/>
+                        <Entry Text="{Binding CheckLayoutVM.MemoFontSize, Mode=TwoWay}" Grid.Row="4" Grid.Column="2" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                        <Button Text="+" Grid.Row="4" Grid.Column="3" Clicked="OnIncreaseMemoFont"/>
+
+
+                    </Grid>
+
+                    <Button Text="Save Template" Clicked="OnSaveLayoutClicked" TextColor="White" FontAttributes="Bold" Background="Blue" Margin="0,10,0,0" />
+
+
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+
+
+
+
+        </Grid>
+
+    </ScrollView>
+
+  
+
+
+
+</ContentPage>
+    
+    

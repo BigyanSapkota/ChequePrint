@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?> 
+<Shell
+    x:Class="CheckPrintMaui.AppShell"
+    x:Name="ShellRoot"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CheckPrintMaui"
+    xmlns:pages="clr-namespace:CheckPrintMaui.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="Blue"
+    Title="CheckPrintMaui">
+
+
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid RowDefinitions="*,*,50">
+
+                
+              <ContentPresenter Grid.Row="0" />
+
+
+                <Grid Grid.Row="1"
+                      BackgroundColor="Blue"
+                      Padding="15">
+
+                    <HorizontalStackLayout
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Spacing="25">
+
+                        <Label Text="Home"
+                               TextColor="White"
+                               FontSize="20"
+                               x:Name="HomeTab">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ShellRoot}, Path=GoHomeCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Text="Add Check"
+                               TextColor="White"
+                               FontSize="20"
+                               x:Name="AddCheckTab">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ShellRoot}, Path=GoAddCheckCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Text="Payees"
+                               TextColor="White"
+                               FontSize="20"
+                               x:Name="PayeesTab">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ShellRoot}, Path=GoPayeesCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Text="Add Layout"
+                               TextColor="White"
+                               FontSize="20"
+                               x:Name="LayoutTab">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ShellRoot}, Path=GoLayoutCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Text="Download"
+                                TextColor="White"
+                                FontSize="20"
+                                x:Name="DownloadTab">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ShellRoot}, Path=DownloadCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+
+                    </HorizontalStackLayout>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+
+
+    <ShellContent Title="Login" ContentTemplate="{DataTemplate pages:LoginPage}" Route="Login"/>
+
+    <TabBar Route="MainTabs">
+
+    <ShellContent Title="Home" ContentTemplate="{DataTemplate pages:MainPage}"  Route="MainPage" />
+
+    <ShellContent Title="Cheque" ContentTemplate="{DataTemplate pages:Check}" Route="Check" />
+
+    <ShellContent Title="New Cheque" ContentTemplate="{DataTemplate pages:AddCheck}" Route="AddCheck" />
+
+    <ShellContent Title="Payees" ContentTemplate="{DataTemplate pages:Payees}" Route="Payees" />
+
+    <ShellContent Title="Add New Payee" ContentTemplate="{DataTemplate pages:AddPayee}" Route="AddPayee" />
+
+    <ShellContent Title="Template Editer" ContentTemplate="{DataTemplate pages:AddCheckLayout}" Route="AddCheckLayout" />
+
+    <ShellContent Title="Download" ContentTemplate="{DataTemplate pages:DownloadFile}" Route="Download" />
+        <ShellContent Title="Logout" ContentTemplate="{DataTemplate pages:LogoutPage}" Route="Logout" />
+
+
+    </TabBar>
+</Shell>
